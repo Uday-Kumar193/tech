@@ -1,0 +1,748 @@
+
+<style>
+/* =========================================
+   RESEARCHIQ - DASHBOARD DESIGN SYSTEM
+   ========================================= */
+
+:root {
+    --rq-blue: #2563eb;
+    --rq-purple: #7c3aed;
+    --rq-cyan: #0891b2;
+    --rq-navy: #0f172a;
+    --rq-text: #1e293b;
+    --rq-muted: #64748b;
+    --rq-border: #e2e8f0;
+    --rq-white: #ffffff;
+}
+
+/* DASHBOARD CONTAINER */
+
+.rq-dashboard {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.rq-dashboard * {
+    box-sizing: border-box;
+}
+
+/* BREADCRUMB */
+
+.rq-breadcrumb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--rq-muted);
+    margin-bottom: 18px;
+}
+
+.rq-breadcrumb strong {
+    color: var(--rq-text);
+    font-weight: 600;
+}
+
+.rq-workspace-label {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #dbeafe;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* HERO SECTION */
+
+.rq-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        120deg,
+        #0f172a 0%,
+        #172554 40%,
+        #1d4ed8 100%
+    );
+    border-radius: 22px;
+    padding: 36px;
+    margin-bottom: 24px;
+    color: white;
+    box-shadow: 0 12px 30px rgba(30, 64, 175, 0.16);
+}
+
+.rq-hero::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: -80px;
+    top: -150px;
+    background: radial-gradient(
+        circle,
+        rgba(96, 165, 250, 0.35),
+        transparent 70%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.rq-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.04) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.04) 1px,
+            transparent 1px
+        );
+    background-size: 35px 35px;
+    pointer-events: none;
+}
+
+.rq-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.rq-eyebrow {
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.rq-hero h1 {
+    color: #ffffff !important;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin: 0 0 14px;
+    padding: 0;
+}
+
+.rq-hero h1 span {
+    color: #93c5fd;
+}
+
+.rq-hero-description {
+    color: #cbd5e1 !important;
+    max-width: 650px;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+/* TECHNOLOGY TAGS */
+
+.rq-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.rq-tag {
+    color: #e0e7ff;
+    font-size: 11px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 7px 13px;
+    border-radius: 20px;
+}
+
+/* SECTION HEADER */
+
+.rq-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 14px;
+}
+
+.rq-section-heading h2 {
+    color: var(--rq-text);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+    padding: 0;
+}
+
+.rq-section-heading span {
+    color: var(--rq-muted);
+    font-size: 12px;
+}
+
+/* STATISTICS GRID */
+
+.rq-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.rq-stat-card {
+    background: var(--rq-white);
+    border: 1px solid var(--rq-border);
+    border-radius: 16px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.035);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.rq-stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #bfdbfe;
+    box-shadow: 0 12px 24px rgba(15,23,42,0.08);
+}
+
+.rq-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 17px;
+}
+
+.rq-icon-blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.rq-icon-purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.rq-icon-cyan {
+    background: #cffafe;
+    color: #0891b2;
+}
+
+.rq-icon-green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.rq-stat-label {
+    font-size: 13px;
+    color: var(--rq-muted);
+    font-weight: 500;
+}
+
+.rq-stat-value {
+    color: var(--rq-navy);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.4;
+    margin: 3px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.rq-stat-description {
+    font-size: 11px;
+    color: var(--rq-muted);
+    margin-top: 5px;
+}
+
+/* FEATURES GRID */
+
+.rq-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.rq-feature {
+    background: #ffffff;
+    border: 1px solid var(--rq-border);
+    border-radius: 14px;
+    padding: 18px;
+    transition: border-color 0.2s ease;
+}
+
+.rq-feature:hover {
+    border-color: #93c5fd;
+}
+
+.rq-feature-icon {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.rq-feature-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--rq-text);
+    margin-bottom: 7px;
+}
+
+.rq-feature-description {
+    font-size: 12px;
+    color: var(--rq-muted);
+    line-height: 1.7;
+}
+
+/* PIPELINE SECTION */
+
+.rq-pipeline {
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid var(--rq-border);
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.rq-pipeline-title {
+    color: var(--rq-text);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.rq-pipeline-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.rq-pipeline-step {
+    padding: 11px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    font-weight: 600;
+    text-align: center;
+}
+
+.rq-pipeline-arrow {
+    color: #94a3b8;
+    font-size: 20px;
+}
+
+.rq-pipeline-final {
+    color: #166534;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+/* WORKSPACE DIVIDER */
+
+.rq-workspace-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    margin: 30px 0 12px;
+}
+
+.rq-workspace-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+
+    .rq-stats,
+    .rq-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .rq-hero {
+        padding: 24px;
+        border-radius: 16px;
+    }
+
+    .rq-stats,
+    .rq-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rq-stat-card {
+        padding: 18px;
+    }
+
+    .rq-pipeline-flow {
+        flex-direction: column;
+    }
+
+    .rq-pipeline-step {
+        width: 100%;
+    }
+
+    .rq-pipeline-arrow {
+        transform: rotate(90deg);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rq-stat-card,
+    .rq-feature {
+        transition: none;
+    }
+
+    .rq-stat-card:hover {
+        transform: none;
+    }
+
+}
+
+</style>
+
+
+<!-- =========================================
+     RESEARCHIQ DASHBOARD
+     ========================================= -->
+
+<div class="rq-dashboard">
+
+    <!-- BREADCRUMB -->
+
+    <div class="rq-breadcrumb">
+
+        <div>
+            Workspace /
+            <strong>{{CURRENT_PAGE}}</strong>
+        </div>
+
+        <div class="rq-workspace-label">
+            RESEARCH INTELLIGENCE
+        </div>
+
+    </div>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="rq-hero">
+
+        <div class="rq-hero-content">
+
+            <div class="rq-eyebrow">
+                Advanced Multimodal RAG Platform
+            </div>
+
+            <h1>
+                Research smarter.<br>
+                <span>Discover deeper.</span>
+            </h1>
+
+            <p class="rq-hero-description">
+                ResearchIQ transforms complex research papers
+                into evidence-grounded insights using hybrid
+                retrieval, multimodal intelligence and
+                cross-paper reasoning.
+            </p>
+
+            <div class="rq-tags">
+
+                <span class="rq-tag">
+                    Gemini AI
+                </span>
+
+                <span class="rq-tag">
+                    Hybrid Retrieval
+                </span>
+
+                <span class="rq-tag">
+                    Cross-Encoder
+                </span>
+
+                <span class="rq-tag">
+                    Multimodal RAG
+                </span>
+
+                <span class="rq-tag">
+                    Source Citations
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <div class="rq-section-heading">
+
+        <h2>Research Overview</h2>
+
+        <span>Indexed collection statistics</span>
+
+    </div>
+
+    <section class="rq-stats"
+             aria-label="Research collection statistics">
+
+        <!-- Papers -->
+
+        <div class="rq-stat-card">
+
+            <div class="rq-stat-icon rq-icon-blue">
+                📚
+            </div>
+
+            <div class="rq-stat-label">
+                Research Papers
+            </div>
+
+            <div class="rq-stat-value">
+                {{TOTAL_PAPERS}}
+            </div>
+
+            <div class="rq-stat-description">
+                Processed research documents
+            </div>
+
+        </div>
+
+
+        <!-- Chunks -->
+
+        <div class="rq-stat-card">
+
+            <div class="rq-stat-icon rq-icon-purple">
+                🧩
+            </div>
+
+            <div class="rq-stat-label">
+                Text Chunks
+            </div>
+
+            <div class="rq-stat-value">
+                {{TOTAL_CHUNKS}}
+            </div>
+
+            <div class="rq-stat-description">
+                Searchable text segments
+            </div>
+
+        </div>
+
+
+        <!-- Images -->
+
+        <div class="rq-stat-card">
+
+            <div class="rq-stat-icon rq-icon-cyan">
+                🖼️
+            </div>
+
+            <div class="rq-stat-label">
+                Page Images
+            </div>
+
+            <div class="rq-stat-value">
+                {{TOTAL_IMAGES}}
+            </div>
+
+            <div class="rq-stat-description">
+                Rendered visual evidence
+            </div>
+
+        </div>
+
+
+        <!-- Caption Pages -->
+
+        <div class="rq-stat-card">
+
+            <div class="rq-stat-icon rq-icon-green">
+                📊
+            </div>
+
+            <div class="rq-stat-label">
+                Captioned Pages
+            </div>
+
+            <div class="rq-stat-value">
+                {{CAPTION_PAGES}}
+            </div>
+
+            <div class="rq-stat-description">
+                Pages with detected captions
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CORE CAPABILITIES -->
+
+    <div class="rq-section-heading">
+
+        <h2>Research Intelligence</h2>
+
+        <span>Core capabilities</span>
+
+    </div>
+
+    <section class="rq-feature-grid">
+
+        <div class="rq-feature">
+
+            <div class="rq-feature-icon">
+                💬
+            </div>
+
+            <div class="rq-feature-title">
+                Research Q&amp;A
+            </div>
+
+            <div class="rq-feature-description">
+                Ask complex research questions and retrieve
+                relevant evidence with traceable citations.
+            </div>
+
+        </div>
+
+        <div class="rq-feature">
+
+            <div class="rq-feature-icon">
+                🔍
+            </div>
+
+            <div class="rq-feature-title">
+                Visual Intelligence
+            </div>
+
+            <div class="rq-feature-description">
+                Analyze research diagrams, charts,
+                experimental graphs and tables.
+            </div>
+
+        </div>
+
+        <div class="rq-feature">
+
+            <div class="rq-feature-icon">
+                ⚖️
+            </div>
+
+            <div class="rq-feature-title">
+                Paper Comparison
+            </div>
+
+            <div class="rq-feature-description">
+                Compare research methodologies,
+                performance and limitations.
+            </div>
+
+        </div>
+
+        <div class="rq-feature">
+
+            <div class="rq-feature-icon">
+                📂
+            </div>
+
+            <div class="rq-feature-title">
+                Document Ingestion
+            </div>
+
+            <div class="rq-feature-description">
+                Add research documents and expand
+                the searchable knowledge collection.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RETRIEVAL PIPELINE -->
+
+    <section class="rq-pipeline">
+
+        <div class="rq-pipeline-title">
+            Hybrid Retrieval Pipeline
+        </div>
+
+        <div class="rq-pipeline-flow">
+
+            <div class="rq-pipeline-step">
+                User Query
+            </div>
+
+            <span class="rq-pipeline-arrow">→</span>
+
+            <div class="rq-pipeline-step">
+                FAISS + BM25
+            </div>
+
+            <span class="rq-pipeline-arrow">→</span>
+
+            <div class="rq-pipeline-step">
+                RRF Fusion
+            </div>
+
+            <span class="rq-pipeline-arrow">→</span>
+
+            <div class="rq-pipeline-step">
+                Reranking
+            </div>
+
+            <span class="rq-pipeline-arrow">→</span>
+
+            <div class="rq-pipeline-step">
+                Gemini
+            </div>
+
+            <span class="rq-pipeline-arrow">→</span>
+
+            <div class="rq-pipeline-step rq-pipeline-final">
+                Cited Answer
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WORKSPACE -->
+
+    <div class="rq-workspace-divider">
+        INTERACTIVE RESEARCH WORKSPACE
+    </div>
+
+</div>

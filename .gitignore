@@ -1,0 +1,17 @@
+.venv/
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.pytest_cache/
+
+data/papers/
+data/images/
+data/processed/
+data/vector_store/
+data/pending_papers/
+data/papers/
+data/processed/
+data/vector_store/
+data/images/
+data/reindex_backup_*/
